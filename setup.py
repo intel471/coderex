@@ -18,7 +18,7 @@ from setuptools import find_packages
 
 setup(
     name='coderex',
-    version='0.0.1',
+    version='0.0.2',
     description='Automated generation of generic regular expressions for x86 and x86-64 instructions to handle common '
                 'variations in compiled code.',
     author='Souhail Hammou',

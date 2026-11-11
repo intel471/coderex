@@ -371,10 +371,11 @@ class Ice(Coderex):
 
                     # Generate the jxx 'near' variant
                     displ = 0x0BADF00D
+                    near_sz = 5 if ic_inst.is_jmp_short else 6
                     gen_inst = ic_inst.copy()
                     gen_inst.as_near_branch()
-                    gen_inst.near_branch32 = gen_inst.near_branch64 = ic_inst.ip + 6 + displ
-                    gen_inst.next_ip = ic_inst.ip + 6 + displ
+                    gen_inst.near_branch32 = gen_inst.near_branch64 = ic_inst.ip + near_sz + displ
+                    gen_inst.next_ip = ic_inst.ip + near_sz + displ
                     gen_inst.ip = ic_inst.ip
 
                     # Wildcard displacement

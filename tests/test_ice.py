@@ -77,6 +77,10 @@ class TestIce(TestCase):
         rex = self.process_x86(b'\xe3\x15')
         self.assertEqual(rex, r"rb'(\xe3.)'")
 
+        # jmp near ptr 00101100h
+        rex = self.process_x86(b'\xeb\xfe')
+        self.assertEqual(rex, r"rb'((\xeb|(\xe9...)).)'")
+
         # jmp    DWORD PTR [eax]
         rex = self.process_x86(b'\xff\x20')
         self.assertEqual(rex, r"rb'(\xff[\x20-\x23\x26\x27])'")
